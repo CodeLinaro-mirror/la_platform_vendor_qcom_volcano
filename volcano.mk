@@ -174,7 +174,7 @@ AON\
 SnapdragonCamera\
 
 SHIPPING_API_LEVEL := 34
-PRODUCT_SHIPPING_API_LEVEL := 34
+PRODUCT_SHIPPING_API_LEVEL := 35
 
 # Set kernel version and ion flags
 TARGET_KERNEL_VERSION := 5.15
