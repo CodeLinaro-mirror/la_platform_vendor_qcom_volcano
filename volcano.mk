@@ -27,7 +27,7 @@ PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 #Enable vm support
-TARGET_ENABLE_VM_SUPPORT := true
+TARGET_ENABLE_VM_SUPPORT := false
 
 #Enable SMCI-Listeners.
 TARGET_ENABLE_SMCI_SYSLISTENER := true
