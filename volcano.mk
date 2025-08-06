@@ -15,6 +15,8 @@ TARGET_SUPPORTS_64_BIT_ONLY := true
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
+TARGET_WIDEVINE_LAZY := true
+
 # Enable virtual A/B
 ENABLE_VIRTUAL_AB := true
 # Enable virtual A/B compression
