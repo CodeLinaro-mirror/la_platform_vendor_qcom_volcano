@@ -15,6 +15,8 @@ TARGET_SUPPORTS_64_BIT_ONLY := true
 # Default Android A/B configuration
 ENABLE_AB ?= true
 
+TARGET_WIDEVINE_LAZY := true
+
 # Enable virtual A/B
 ENABLE_VIRTUAL_AB := true
 # Enable virtual A/B compression
@@ -27,7 +29,7 @@ PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 #Enable vm support
-TARGET_ENABLE_VM_SUPPORT := true
+TARGET_ENABLE_VM_SUPPORT := false
 
 #Enable SMCI-Listeners.
 TARGET_ENABLE_SMCI_SYSLISTENER := true
@@ -220,7 +222,8 @@ PRODUCT_PACKAGES += android.hardware.fastboot-service.example_recovery
 
 ifeq ($(ENABLE_AB),true)
 ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/default/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/emmc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc
 else
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_noSysext.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 endif
