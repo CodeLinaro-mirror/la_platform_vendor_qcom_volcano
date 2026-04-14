@@ -18,6 +18,8 @@ TARGET_USES_REMOTEPROC := true
 TARGET_NO_KERNEL := false
 TARGET_SIGNONLY_BOOTLOADER := true
 
+BOARD_SUPPORTS_RAMDISK_EARLY_INIT := true
+
 ifeq ($(TARGET_NO_KERNEL), true)
 BOARD_PREBUILT_BOOTIMAGE := device/qcom/volcano/boot.img
 BOOT_OS_VERSION = $(PLATFORM_VERSION_LAST_STABLE)
@@ -160,6 +162,11 @@ else
 ifeq ($(TARGET_CONSOLE_ENABLED),false)
 BOARD_KERNEL_CMDLINE += qcom_geni_serial.con_enabled=0
 endif
+endif
+
+ifeq ($(BOARD_SUPPORTS_RAMDISK_EARLY_INIT),true)
+BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware_mnt/image,/firmware,/vendor_early_services/vendor/firmware_mnt/image,/vendor_early_services/firmware
+BOARD_BOOTCONFIG += androidboot.audio=audioreach
 endif
 
 #Enabling Protected VM for AVF

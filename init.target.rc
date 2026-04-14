@@ -202,3 +202,7 @@ service fan_control_turn_off /vendor/bin/fan_service 0
     user root
     disabled
     oneshot
+
+
+on property:sys.boot_completed=1
+    write /sys/kernel/boot_kpi/kpi_values "K - USER Android Boot Complete"

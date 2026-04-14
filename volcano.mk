@@ -544,6 +544,19 @@ PRODUCT_PACKAGES += vendor.qti.qspa-service qspa-testclient
 
 PRODUCT_PACKAGES += qspa_vendor.rc
 
+#early service
+ifeq ($(BOARD_SUPPORTS_RAMDISK_EARLY_INIT), true)
+EARLY_SERVICES := early_services_init
+EARLY_SERVICES += early_init.conf
+EARLY_SERVICES += init_early_test
+EARLY_SERVICES += init_early_gpio_test
+EARLY_SERVICES += init_early_spi_test
+EARLY_SERVICES += early_chime
+EARLY_SERVICES += earlyVideo
+EARLY_SERVICES += early_init_u.conf
+PRODUCT_PACKAGES += $(EARLY_SERVICES)
+endif
+
 ##Armv9-Tests##
 PRODUCT_PACKAGES_DEBUG += bti_test_prebuilt \
                           pac_test \
