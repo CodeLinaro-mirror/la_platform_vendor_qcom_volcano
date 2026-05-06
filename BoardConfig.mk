@@ -34,6 +34,10 @@ SECTOOLS_SECURITY_PROFILE := $(QCPATH)/securemsm/security_profiles/volcano_tz_se
 
 USE_OPENGL_RENDERER := true
 
+USE_IMAGING_AIS := true
+USE_CAMERA_STUB := true
+SOONG_CONFIG_qticamera_apk := true
+
 # Build AVF debug policy device tree overlay image
 PRODUCT_BUILD_DPM_IMAGE := true
 
