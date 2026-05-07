@@ -166,6 +166,7 @@ endif
 
 ifeq ($(BOARD_SUPPORTS_RAMDISK_EARLY_INIT),true)
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware_mnt/image,/firmware,/vendor_early_services/vendor/firmware_mnt/image,/vendor_early_services/firmware
+BOARD_KERNEL_CMDLINE += no_hotplug_area=0x80000000,0x80000000;0x880000000,0x80000000 dyn_memhotplug
 BOARD_BOOTCONFIG += androidboot.audio=audioreach
 endif
 
