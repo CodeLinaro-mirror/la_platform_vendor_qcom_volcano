@@ -556,6 +556,7 @@ EARLY_SERVICES += early_video_app
 EARLY_SERVICES += early_init_u.conf
 EARLY_SERVICES += early_video_res_primary
 EARLY_SERVICES += early_video_res_primary_config
+EARLY_SERVICES += esplash
 PRODUCT_PACKAGES += $(EARLY_SERVICES)
 endif
 
