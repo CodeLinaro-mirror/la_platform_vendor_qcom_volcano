@@ -554,6 +554,7 @@ EARLY_SERVICES += init_early_spi_test
 EARLY_SERVICES += early_chime
 EARLY_SERVICES += early_video_app
 EARLY_SERVICES += early_init_u.conf
+EARLY_SERVICES += init_early_lxc
 EARLY_SERVICES += early_video_res_primary
 EARLY_SERVICES += early_video_res_primary_config
 EARLY_SERVICES += esplash
