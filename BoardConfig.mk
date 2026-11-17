@@ -283,11 +283,6 @@ endif
 -include $(sort $(wildcard vendor/qcom/defs/board-defs/vendor/*.mk))
 #################################################################################
 
-# Exclude dont needed modules from recovery. These modules are loaded
-# leading to crash and loop reset.
-BOARD_VENDOR_RAMDISK_RECOVERY_EXCLUDE_MODULES := \
-    qcom-spmi-wled.ko
-
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_NINJA_USES_ENV_VARS += RTIC_MPGEN
 
