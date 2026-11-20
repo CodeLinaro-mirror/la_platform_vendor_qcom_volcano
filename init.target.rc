@@ -66,6 +66,19 @@ on early-init
     write /proc/sys/kernel/printk_devkmsg ratelimited
     export MEMTAG_OPTIONS off
 
+on early-init && property:ro.prefetch_boot.enabled=true
+    # /metadata is mounted by first-stage init. Reuse the AOSP services in QSSI.
+    restorecon /metadata
+    mkdir /metadata/prefetch 0770 root system
+    restorecon /metadata/prefetch
+    setprop prefetch_boot.record_stop 0
+    # A valid pack selects replay; otherwise the recorder prepares or learns it.
+    start prefetch_replay
+    start prefetch_record
+
+on property:sys.boot_completed=1 && property:ro.prefetch_boot.enabled=true
+    setprop prefetch_boot.record_stop 1
+
 on init
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice

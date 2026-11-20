@@ -332,6 +332,9 @@ BOARD_FRP_PARTITION_NAME := frp
 # Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
 
+# Enable the AOSP prefetch services already included in the QSSI system image.
+PRODUCT_VENDOR_PROPERTIES += ro.prefetch_boot.enabled=true
+
 PRODUCT_PACKAGES += fs_config_files
 PRODUCT_PACKAGES += gpio-keys.kl
 
